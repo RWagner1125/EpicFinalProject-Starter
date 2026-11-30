@@ -52,9 +52,14 @@ System.out.println("Choose an option to begin your adventure.");
                 case 5:
                     viewInventory();
                     break;
-                case 6:
-                    exitGame();
-                    break;
+
+case 6:
+    showCharacterAbilities();
+    break;
+case 7:
+    exitGame();
+    break;
+
                 default:
                     System.out.println("Invalid choice. Please select a valid menu option.");
             }
@@ -73,8 +78,10 @@ System.out.println("Choose an option to begin your adventure.");
         System.out.println("2. Choose Game Theme");
         System.out.println("3. View Player");
         System.out.println("4. Add Inventory Item");
-        System.out.println("5. View Inventory");
-        System.out.println("6. Exit");
+System.out.println("5. View Inventory");
+System.out.println("6. View Character Abilities");
+System.out.println("7. Exit");
+
         System.out.println("================================");
     }
 
@@ -162,7 +169,20 @@ private void viewPlayer() {
         System.out.println(player.getName() + " is getting ready for future missions...");
         System.out.println("This is a placeholder for later gameplay features.");
     }
+    private void showCharacterAbilities() {
+        ArrayList<Character> characters = new ArrayList<>();
 
+        characters.add(new Warrior("Raywag8025", 20));
+        characters.add(new Hacker("Shadow", 15));
+
+        Utils.printHeader("CHARACTER ABILITIES");
+
+        for (Character character : characters) {
+            System.out.println(character.getSummary());
+            character.useSpecialAbility();
+            System.out.println();
+        }
+    }
     /**
      * Ends the game loop.
      */
