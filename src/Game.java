@@ -56,9 +56,15 @@ System.out.println("Choose an option to begin your adventure.");
 case 6:
     showCharacterAbilities();
     break;
+
 case 7:
+    exploreAncientRuins();
+    break;
+
+case 8:
     exitGame();
     break;
+
 
                 default:
                     System.out.println("Invalid choice. Please select a valid menu option.");
@@ -78,9 +84,10 @@ case 7:
         System.out.println("2. Choose Game Theme");
         System.out.println("3. View Player");
         System.out.println("4. Add Inventory Item");
-System.out.println("5. View Inventory");
-System.out.println("6. View Character Abilities");
-System.out.println("7. Exit");
+        System.out.println("5. View Inventory");
+        System.out.println("6. View Character Abilities");
+        System.out.println("7. Explore Ancient Ruins");
+        System.out.println("8. Exit");
 
         System.out.println("================================");
     }
@@ -151,6 +158,11 @@ private void viewPlayer() {
     System.out.println("Level: " + player.getLevel());
     System.out.println("Health: " + player.getHealth());
     System.out.println("Energy: " + player.getEnergy());
+    System.out.println("Experience: "
+            + player.getExperience() + "/100");
+
+    System.out.println("Missions Completed: "
+            + player.getMissionsCompleted());
     System.out.println("Theme: " + (player.getGameMode() == null
             ? "Not selected"
             : player.getGameMode().getDisplayName()));
@@ -183,6 +195,68 @@ private void viewPlayer() {
             System.out.println();
         }
     }
+
+/**
+ * Week 4 - Dungeon mission system.
+ * Updates health, energy, XP, and inventory.
+ */
+private void exploreAncientRuins() {
+
+    if (player == null) {
+        System.out.println("Create a player first.");
+        return;
+    }
+
+    if (!player.canStartMission()) {
+        System.out.println("Not enough health or energy!");
+        System.out.println("You need more than 15 HP and at least 10 energy.");
+        return;
+    }
+
+    Utils.printHeader("ANCIENT RUINS MISSION");
+
+    System.out.println(player.getName()
+            + " enters the ancient dungeon...");
+
+    System.out.println("A skeleton guardian attacks!");
+
+    // Update the player's resources.
+    player.spendEnergy(10);
+    player.takeDamage(15);
+
+    System.out.println("You defeat the skeleton guardian!");
+
+    // Award experience.
+    player.gainExperience(25);
+    player.completeMission();
+
+    // Add the treasure reward to the existing inventory.
+    Item reward = new Item(
+            "Ancient Relic", "Quest Reward", 50.0);
+
+    inventory.add(reward);
+
+    System.out.println();
+    System.out.println("===== MISSION RESULTS =====");
+    System.out.println("Mission: Ancient Ruins");
+    System.out.println("Status: Completed");
+    System.out.println("Damage Taken: 15");
+    System.out.println("Energy Used: 10");
+    System.out.println("Experience Earned: 25");
+    System.out.println("Treasure Found: " + reward.getName());
+
+    System.out.println();
+    System.out.println("===== CURRENT PLAYER STATE =====");
+    System.out.println("Level: " + player.getLevel());
+    System.out.println("Health: " + player.getHealth());
+    System.out.println("Energy: " + player.getEnergy());
+    System.out.println("XP toward next level: "
+            + player.getExperience() + "/100");
+    System.out.println("Missions Completed: "
+            + player.getMissionsCompleted());
+    System.out.println("Inventory Items: " + inventory.size());
+}
+
     /**
      * Ends the game loop.
      */

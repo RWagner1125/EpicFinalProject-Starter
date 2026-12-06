@@ -13,6 +13,8 @@ public class Player {
     private GameMode gameMode;
     private int health;
     private int energy;
+    private int experience;
+    private int missionsCompleted;
 
 
     /**
@@ -26,6 +28,8 @@ public class Player {
         this.gameMode = null;
         this.health = 100;
         this.energy = 50;
+        this.experience = 0;
+        this.missionsCompleted = 0;
     }
 
     public String getName() {
@@ -58,4 +62,56 @@ public class Player {
     public int getEnergy() {
         return energy;
     }
+
+    // Week 4 - Get current experience.
+    public int getExperience() {
+        return experience;
+    }
+
+    // Get the number of completed missions.
+    public int getMissionsCompleted() {
+        return missionsCompleted;
+    }
+
+    // Check whether the player can start a mission.
+    public boolean canStartMission() {
+        return health > 15 && energy >= 10;
+    }
+
+    // Spend energy on a mission.
+    public void spendEnergy(int amount) {
+        if (amount > 0 && amount <= energy) {
+            energy -= amount;
+        }
+    }
+
+    // Apply damage without allowing negative health.
+    public void takeDamage(int damage) {
+        if (damage > 0) {
+            health = Math.max(0, health - damage);
+        }
+    }
+
+    // Award experience and handle leveling up.
+    public void gainExperience(int amount) {
+        if (amount <= 0) {
+            return;
+        }
+
+        experience += amount;
+
+        while (experience >= 100) {
+            experience -= 100;
+            level++;
+
+            System.out.println("LEVEL UP!");
+            System.out.println("You reached level " + level + "!");
+        }
+    }
+
+    // Record a successful mission.
+    public void completeMission() {
+        missionsCompleted++;
+    }
+
 }
