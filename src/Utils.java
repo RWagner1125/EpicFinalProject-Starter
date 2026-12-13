@@ -63,4 +63,34 @@ public class Utils {
             System.out.println("Input cannot be empty. Please try again.");
         }
     }
+
+/**
+ * Reads a valid non-negative item value.
+ * Prevents invalid input from crashing the game.
+ */
+public static double readItemValue(Scanner input) {
+    while (true) {
+        System.out.print("Enter item value: ");
+
+        String entry = input.nextLine().trim();
+
+        try {
+            double value = Double.parseDouble(entry);
+
+            if (Double.isFinite(value) && value >= 0) {
+                return value;
+            }
+
+            System.out.println(
+                "Item value must be a non-negative number."
+            );
+
+        } catch (NumberFormatException e) {
+            System.out.println(
+                "Invalid input. Please enter a valid number."
+            );
+        }
+    }
+}
+
 }

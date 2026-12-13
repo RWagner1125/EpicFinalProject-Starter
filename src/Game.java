@@ -279,9 +279,7 @@ private void addInventoryItem() {
         input, "Enter item type: "
     );
 
-    System.out.print("Enter item value: ");
-    double itemValue = input.nextDouble();
-    input.nextLine();
+    double itemValue = Utils.readItemValue(input);
 
     Item newItem = new Item(itemName, itemType, itemValue);
     inventory.add(newItem);
